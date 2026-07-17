@@ -1,0 +1,6 @@
+Account Setup
+
+To create an account, download the Widget app and tap "Sign Up." You will
+need a valid email address and to verify it via a confirmation link. Once
+verified, pair your device by holding the power button for 3 seconds until
+the LED flashes blue, then follow the in-app pairing instructions.
