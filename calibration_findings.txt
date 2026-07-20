@@ -1,0 +1,44 @@
+# Judge Calibration Findings
+
+Ran 30+ case eval suite, hand-labeled 16 cases independently (without
+looking at judge output first), compared against LLM judge scores.
+
+## Agreement rates (16-case sample)
+| Dimension     | Binary agreement | Mean abs error |
+|---------------|-------------------|----------------|
+| Routing       | 93.8%              | 0.031          |
+| Faithfulness  | 87.5%              | 0.094          |
+| Completeness  | 87.5%              | 0.119          |
+
+## Real issues surfaced by calibration, not just judge noise
+
+1. **SQL retriever bug (sql-06, amb-02)**: the "list all refunded orders"
+   and "Priya's most recent order" queries returned zero rows despite
+   matching data existing in the seed DB. The judge scored the resulting
+   "no data found" answers as faithful/complete, since they were
+   internally consistent with the (wrong) retrieval — but they were
+   actually wrong relative to ground truth. This is a real generator
+   text-generation-SQL bug, not a judge miscalibration issue, and shows
+   the limit of a faithfulness judge that only checks answer-vs-retrieval
+   consistency rather than retrieval-vs-reality.
+
+2. **Judge self-inconsistency (web-01)**: the grader's own reasoning
+   quoted retrieved content that named a specific game context, but the
+   separate faithfulness judge scored the same underlying content as not
+   supporting that detail — two judge calls disagreed with each other on
+   the same source material. Points to a need for a single consolidated
+   grounding pass rather than fully independent judge prompts.
+
+3. **Binary scoring is too coarse for genuinely ambiguous inputs
+   (amb-05, "hi")**: a bare greeting has no clearly correct route. Forcing
+   a 0/1 routing judge to score it either "correct" or "incorrect"
+   produces a confident-looking number for an inherently ambiguous case.
+
+## Action taken
+- Rewrote the grader prompt to judge topical relevance only, not
+  plausibility against the judge model's own training-data priors
+  (see agent/grader.py) — this fixed an earlier failure mode where
+  current, accurate search results were rejected as "implausible."
+- Documented the SQL retrieval bug for follow-up (see below);
+  root cause likely in agent/retrievers.py's `sql_retriever`
+  generated-SQL step, not yet fixed.

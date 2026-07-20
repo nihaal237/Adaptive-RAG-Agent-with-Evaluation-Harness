@@ -1,11 +1,10 @@
 import sqlite3
 from agent.llm import call_llm
-from duckduckgo_search import DDGS
+from tavily import TavilyClient
 import chromadb
 from chromadb.utils import embedding_functions
-from config import ROUTER_MODEL, SQLITE_PATH, CHROMA_PATH, CHROMA_COLLECTION
+from config import ROUTER_MODEL, SQLITE_PATH, CHROMA_PATH, CHROMA_COLLECTION, TAVILY_API_KEY
 
-# ---------- SQL ----------
 SQL_SCHEMA_HINT = """
 Tables:
 customers(id, name, region, signup_date)
@@ -33,7 +32,6 @@ Respond with ONLY the SQL, no explanation, no markdown fences."""
     conn.close()
     return [{"content": content, "source": "sql", "metadata": {"query": sql}}]
 
-# ---------- Docs (Chroma) ----------
 _ef = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
 _client = chromadb.PersistentClient(path=CHROMA_PATH)
 
@@ -45,16 +43,25 @@ def doc_retriever(query: str, k: int = 4):
         chunks.append({"content": doc, "source": "docs", "metadata": meta})
     return chunks
 
-# ---------- Web ----------
+_tavily = TavilyClient(api_key=TAVILY_API_KEY)
+
 def web_retriever(query: str, k: int = 4):
-    with DDGS() as ddgs:
-        results = list(ddgs.text(query, max_results=k))
+    try:
+        res = _tavily.search(query=query, max_results=k)
+        results = res.get("results", [])
+    except Exception as e:
+        return [{"content": f"Web search temporarily unavailable ({e}). Answer based on other context if available.",
+                  "source": "web", "metadata": {}}]
+
+    if not results:
+        return [{"content": "Web search returned no results for this query.", "source": "web", "metadata": {}}]
+
     chunks = []
     for r in results:
         chunks.append({
-            "content": f"{r.get('title','')}: {r.get('body','')}",
+            "content": f"{r.get('title','')}: {r.get('content','')}",
             "source": "web",
-            "metadata": {"url": r.get("href", "")},
+            "metadata": {"url": r.get("url", "")},
         })
     return chunks
 

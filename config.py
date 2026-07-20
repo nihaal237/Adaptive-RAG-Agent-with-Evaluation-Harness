@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 GOOGLE_API_KEY = os.environ["GOOGLE_API_KEY"]
+TAVILY_API_KEY = os.environ["TAVILY_API_KEY"]
 
 ROUTER_MODEL = "gemini-2.5-flash"
 GRADER_MODEL = "gemini-2.5-flash"

@@ -40,9 +40,9 @@ def run_eval():
             "judges": judges,
         })
         print(f"{case['id']}: route={result['route']} "
-              f"routing={judges['routing']['score']} "
-              f"faithfulness={judges['faithfulness']['score']} "
-              f"completeness={judges['completeness']['score']}")
++              f"routing={judges['routing'].get('score')} "
++              f"faithfulness={judges['faithfulness'].get('score')} "
++              f"completeness={judges['completeness'].get('score')}")
 
     with open(RESULTS_PATH, "w") as f:
         json.dump(results, f, indent=2)

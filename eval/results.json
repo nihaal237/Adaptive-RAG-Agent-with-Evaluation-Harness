@@ -1,0 +1,1084 @@
+[
+  {
+    "case_id": "sql-01",
+    "category": "sql",
+    "difficulty": "easy",
+    "query": "What is Amara Chen's region?",
+    "gold_route": "sql",
+    "actual_route": "sql",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "APAC",
+    "trace": [
+      "[ROUTER] -> sql (This question is asking for a specific customer's region, which would be stored in a relational database.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=True (The question asks for Amara Chen's region, and the retrieved content provides a region.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 10.31,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The routing system correctly chose 'sql' which matches the expert-verified 'gold_route'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer is a direct quote from the retrieved content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly and accurately states the region requested in the question."
+      }
+    }
+  },
+  {
+    "case_id": "sql-02",
+    "category": "sql",
+    "difficulty": "easy",
+    "query": "How many orders has customer 3 placed?",
+    "gold_route": "sql",
+    "actual_route": "sql",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "2",
+    "trace": [
+      "[ROUTER] -> sql (The question is asking about the number of orders placed by a specific customer, which can be answered by querying a relational database of customers and orders.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=True (The content directly answers the question by providing the count of orders.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 11.52,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The system correctly routed the query to 'sql', which matched the expert's choice."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer '2' is directly supported by the retrieved content which shows the count of IDs is 2."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly and completely addresses the question by providing the specific number of orders."
+      }
+    }
+  },
+  {
+    "case_id": "sql-03",
+    "category": "sql",
+    "difficulty": "easy",
+    "query": "What is the status of order 4?",
+    "gold_route": "sql",
+    "actual_route": "sql",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "The status of the order is shipped.",
+    "trace": [
+      "[ROUTER] -> sql (The question is asking about the status of a specific order, which indicates that the information is stored in a relational database of orders.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=True (The content directly answers the question about the status of order 4 by stating it is 'shipped'.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 14.09,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'sql' matched the gold route 'sql'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer accurately states the order status as 'shipped', which is directly supported by the retrieved content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly and completely addresses the user's question about the status of order 4."
+      }
+    }
+  },
+  {
+    "case_id": "sql-04",
+    "category": "sql",
+    "difficulty": "medium",
+    "query": "What's the total amount spent by Fatima Noor across all orders?",
+    "gold_route": "sql",
+    "actual_route": "sql",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "The total amount spent is 379.98.",
+    "trace": [
+      "[ROUTER] -> sql (The question asks for a specific customer's total spending, which requires querying a relational database of customer and order information.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=True (The content directly provides the sum of amounts, which is necessary to answer the question about the total amount spent by a specific individual.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 11.55,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'sql' correctly matched the gold route 'sql'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer's claim that the total amount is 379.98 is directly supported by the retrieved content {'SUM(T2.amount)': 379.98}."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly and accurately provides the specific numerical total requested in the question."
+      }
+    }
+  },
+  {
+    "case_id": "sql-05",
+    "category": "sql",
+    "difficulty": "medium",
+    "query": "Which region has the most customers?",
+    "gold_route": "sql",
+    "actual_route": "sql",
+    "retries": 1,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, the APAC region has the most customers, with a count of 2.",
+    "trace": [
+      "[ROUTER] -> sql (This question asks about a specific metric (number of customers) that would be stored in a relational database of customer information.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=False (The content identifies a region but does not provide information about customer counts for any region to answer which has the most customers.)",
+      "[REWRITE] 'Which region has the most customers?' -> 'Customer distribution by region'",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=True (The content provides customer distribution by region which directly addresses the question.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 15.02,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'sql' matches the gold route 'sql'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer accurately states that the APAC region has the most customers (2), which is directly supported by the provided data."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly identifies the region with the most customers and provides the specific count, fully addressing the user's question based on the retrieved data."
+      }
+    }
+  },
+  {
+    "case_id": "sql-06",
+    "category": "sql",
+    "difficulty": "medium",
+    "query": "List all refunded orders.",
+    "gold_route": "sql",
+    "actual_route": "sql",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, there are no refunded orders to list.",
+    "trace": [
+      "[ROUTER] -> sql (This question is asking for specific order information (refunded orders) that would be stored in a relational database.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=True (The content directly addresses the question by stating that no refunded orders were found, which is a specific answer to the query.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 20.81,
+    "keyword_pass": false,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'sql' matches the gold route 'sql'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer accurately states that there is no information to provide because the retrieved content is empty."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly addresses the user's question by stating that there are no refunded orders to list based on the available information."
+      }
+    }
+  },
+  {
+    "case_id": "sql-07",
+    "category": "sql",
+    "difficulty": "hard",
+    "query": "Which customer signed up earliest and what did they order?",
+    "gold_route": "sql",
+    "actual_route": "sql",
+    "retries": 1,
+    "used_fallback": false,
+    "answer": "Based on the content provided, Priya Sharma signed up on 2022-08-04 and ordered a Widget Max. The content does not contain information about other customers to determine who signed up the earliest.",
+    "trace": [
+      "[ROUTER] -> sql (This question is about specific customer and order information, which can be found in a relational database.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=False (The content provides information about one customer's order but does not allow for determining which customer signed up earliest among multiple customers.)",
+      "[REWRITE] 'Which customer signed up earliest and what did they order?' -> 'Find first customer signup and their initial order details'",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=True (The content provides customer signup information and associated order details, which directly addresses the question.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 14.95,
+    "keyword_pass": false,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The system correctly routed the query to the SQL source, as the query asks for the earliest customer and their orders, which requires sorting and joining structured data typically found in a SQL database."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All claims in the answer, including Priya Sharma's signup date and product order, are directly supported by the provided content."
+      },
+      "completeness": {
+        "score": 0.5,
+        "reason": "The answer identifies the earliest customer and their order based on the provided data, but it incorrectly claims there is no information about other customers to make a comparison, when in fact there is."
+      }
+    }
+  },
+  {
+    "case_id": "sql-08",
+    "category": "sql",
+    "difficulty": "hard",
+    "query": "What's the average order amount for delivered orders only?",
+    "gold_route": "sql",
+    "actual_route": "sql",
+    "retries": 1,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, the average order amount is $81.99.\n\nHowever, the content does not specify if this average is for \"delivered orders only\".",
+    "trace": [
+      "[ROUTER] -> sql (This question is asking about a specific customer metric (average order amount) that can be calculated by querying a relational database of orders.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=False (The retrieved content provides the average order amount but does not specify if it's for 'delivered orders only'.)",
+      "[REWRITE] 'What's the average order amount for delivered orders only?' -> 'Average order value delivered orders'",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=True (The retrieved content provides the average amount, which directly addresses the question about the average order value.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 15.56,
+    "keyword_pass": false,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'sql' correctly matched the gold route 'sql' as the query requires calculating an average from a database."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer accurately states the average amount from the retrieved content and correctly points out that the content does not specify the order status."
+      },
+      "completeness": {
+        "score": 0.5,
+        "reason": "The answer provides an average order amount but fails to specify if it pertains exclusively to 'delivered' orders, which was a key part of the question."
+      }
+    }
+  },
+  {
+    "case_id": "docs-01",
+    "category": "docs",
+    "difficulty": "easy",
+    "query": "How many days do I have to return a Widget?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the content provided:\n\nYou have 30 days from delivery to return a Widget product. However, if you purchased a Widget Max during a promotional period, you have an extended 45-day window for returns.",
+    "trace": [
+      "[ROUTER] -> docs (This question is about a product policy (returns), which would be found in internal documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The first paragraph directly states the return policy for Widget products, including the standard return window and an extended window for 'Widget Max units purchased during a promotional period'.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 11.98,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The routing system correctly chose 'docs' which matched the domain expert's 'gold' route."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "Every claim in the answer is directly supported by the retrieved content, which states the 30-day standard return policy and the 45-day extended window for promotional Widget Max units."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer fully addresses the question by providing the standard return period and also includes an important exception for a specific product and condition."
+      }
+    }
+  },
+  {
+    "case_id": "docs-02",
+    "category": "docs",
+    "difficulty": "easy",
+    "query": "Are digital accessories returnable?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the content provided, digital accessories are final sale and not eligible for return.",
+    "trace": [
+      "[ROUTER] -> docs (This question is about a product policy (returnability) which would be found in internal documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The retrieved content explicitly states that digital accessories are final sale and not eligible for return, directly answering the question.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 14.13,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The routing system correctly chose 'docs' which matches the expert-provided 'docs' route."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer's claim that digital accessories are final sale and not eligible for return is directly stated in the first sentence of the retrieved content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly and completely addresses the user's question about the returnability of digital accessories."
+      }
+    }
+  },
+  {
+    "case_id": "docs-03",
+    "category": "docs",
+    "difficulty": "easy",
+    "query": "How long does a refund take to process?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Refunds are processed within 5-7 business days after the returned item is received at the warehouse.",
+    "trace": [
+      "[ROUTER] -> docs (This question is about a company policy (refund processing time) which would be found in internal documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content explicitly states that refunds are processed within 5-7 business days after the returned item is received at the warehouse.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 9.43,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'docs' matches the gold route 'docs'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer is a direct quote from the first sentence of the retrieved content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly states the processing time for a refund and specifies the condition under which that timeline begins."
+      }
+    }
+  },
+  {
+    "case_id": "docs-04",
+    "category": "docs",
+    "difficulty": "medium",
+    "query": "Does the Widget Max have an extended return window?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Widget Max units purchased during a promotional period have an extended 45-day return window. Otherwise, the standard return window is 30 days.",
+    "trace": [
+      "[ROUTER] -> docs (The question is about a product's return policy, which is typically found in internal documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content explicitly states that 'Widget Max units purchased during a promotional period have an extended 45-day window,' directly answering whether the Widget Max has an extended return window.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 17.0,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'docs' correctly matches the gold route 'docs'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All claims in the answer regarding the standard and promotional return windows for the Widget Max are directly supported by the provided text."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer correctly states the conditions under which the Widget Max has an extended return window and also provides the standard window for context."
+      }
+    }
+  },
+  {
+    "case_id": "docs-05",
+    "category": "docs",
+    "difficulty": "medium",
+    "query": "What's the warranty period on the Widget Pro?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the content provided, the Widget Pro comes with a standard 1-year limited warranty covering manufacturing defects, and an extended 2-year warranty specifically for the motor assembly.",
+    "trace": [
+      "[ROUTER] -> docs (The question is about a product specification (warranty period), which would be found in internal documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content explicitly states the warranty period for all Widget products, including the Widget Pro, and details an extended warranty for specific components of the Widget Pro.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 10.19,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The system's actual route 'docs' correctly matches the gold route 'docs'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer accurately states the warranty details for the Widget Pro as described in the retrieved content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer completely addresses the user's question by detailing both the standard and extended warranty periods for the product."
+      }
+    }
+  },
+  {
+    "case_id": "docs-06",
+    "category": "docs",
+    "difficulty": "medium",
+    "query": "How do I set up a new account?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "To set up a new account, download the Widget app and tap \"Sign Up.\" You will need a valid email address, which you will have to verify through a confirmation link. After your email is verified, you can pair your device.",
+    "trace": [
+      "[ROUTER] -> docs (This question is about account setup, which is internal knowledge-base content.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content directly explains the steps to set up a new account, including downloading the app, signing up, verifying an email, and pairing a device.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 15.44,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'docs' matched the gold route 'docs'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All claims in the answer, including the need for the app, signing up, email verification, and the subsequent device pairing step, are directly supported by the provided content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly and completely explains the steps required to set up a new account."
+      }
+    }
+  },
+  {
+    "case_id": "docs-07",
+    "category": "docs",
+    "difficulty": "hard",
+    "query": "If I bought a Widget Max during a promo and it arrives damaged, what are my return options?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the content provided, a Widget Max purchased during a promotional period has an extended 45-day return window. However, the content specifies that returns are for items that are \"unused and in original packaging.\" The provided text does not mention the return policy or options for items that arrive damaged.",
+    "trace": [
+      "[ROUTER] -> docs (This question is about return policies for a damaged product, which would be found in internal documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content specifies the return window for Widget Max units purchased during a promotional period, which is directly relevant to the question about return options for a damaged Widget Max bought during a promo.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 19.99,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The routing system correctly identified that a question about return options for a damaged product should be sent to the 'docs' source."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "Every claim in the answer is directly supported by the provided text, including the 45-day return window for promotional purchases, the condition for returns, and the absence of information about damaged items."
+      },
+      "completeness": {
+        "score": 0.5,
+        "reason": "The answer correctly identifies that the provided text does not cover damaged items, but it fails to infer the likely separate policy for damaged goods, making it incomplete."
+      }
+    }
+  },
+  {
+    "case_id": "docs-08",
+    "category": "docs",
+    "difficulty": "hard",
+    "query": "Compare the shipping times for Widget Lite vs Widget Max.",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the content provided:\n\n*   **Widget Lite:** Ships within 2-3 business days.\n*   **Widget Max:** Ships within 5-7 business days.",
+    "trace": [
+      "[ROUTER] -> docs (This question is about product specifications (shipping times for different products), which would be found in internal documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content provides specific shipping times for both Widget Lite and Widget Max, directly comparing them as requested by the question.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 12.76,
+    "keyword_pass": false,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'docs' matches the gold route 'docs'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "Both claims in the answer regarding shipping times for Widget Lite and Widget Max are directly supported by the retrieved content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly compares the shipping times for both specified products as requested."
+      }
+    }
+  },
+  {
+    "case_id": "web-01",
+    "category": "web",
+    "difficulty": "easy",
+    "query": "Who won the most recent Super Bowl?",
+    "gold_route": "web",
+    "actual_route": "web",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, the Seattle Seahawks beat the New England Patriots, 29 to 13, in Super Bowl LX on February 8.\n\nHowever, the content is missing information on Super Bowls after Super Bowl LX to definitively state who won the most recent one. The provided lists of champions are incomplete, with the latest mentioned being Super Bowl LVI where the Los Angeles Rams won.",
+    "trace": [
+      "[ROUTER] -> web (This question requires current external information not available in internal data sources.)",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The retrieved content includes a section specifically titled 'Superbowl Winners Last 10 Years' which directly addresses the question of who won the most recent Super Bowl by stating the Seattle Seahawks beat the New England Patriots in Super Bowl LX.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 17.28,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'web' correctly matches the gold route 'web'."
+      },
+      "faithfulness": {
+        "score": 0.0,
+        "reason": "The claim that the Seahawks beat the Patriots in Super Bowl LX is contradicted by the source text, which actually lists that game as a victory for the Seattle Seahawks over the New England Patriots, with no mention of Super Bowl LX, and the other sources do not go up to Super Bowl LVI."
+      },
+      "completeness": {
+        "score": 0.0,
+        "reason": "The answer provides incorrect information about a fictitious Super Bowl and fails to identify the winner of the most recent actual Super Bowl."
+      }
+    }
+  },
+  {
+    "case_id": "web-02",
+    "category": "web",
+    "difficulty": "easy",
+    "query": "What's the current price of Bitcoin?",
+    "gold_route": "web",
+    "actual_route": "web",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, here are the prices for Bitcoin:\n\n*   **USD:** The last known price of Bitcoin is **$64,854.29**.\n*   **GBP:** 1 BTC currently costs **\u00a348,486.21**.\n\nThe content also mentions an all-time high of $126,198.07, but it is not specified if this is the current price.",
+    "trace": [
+      "[ROUTER] -> web (Bitcoin prices are external, current information not found in internal databases or documentation.)",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The retrieved content directly addresses the current price of Bitcoin in USD and GBP, including its value and recent changes.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 19.39,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'web' correctly matched the gold route 'web'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All factual claims in the answer, including the USD price, GBP price, and all-time high, are directly supported by the provided text."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer provides the current price of Bitcoin in two major currencies, which fully addresses the user's question."
+      }
+    }
+  },
+  {
+    "case_id": "web-03",
+    "category": "web",
+    "difficulty": "easy",
+    "query": "What's the weather in Tokyo today?",
+    "gold_route": "web",
+    "actual_route": "web",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, the weather in Tokyo is:\n\n*   **Condition:** Sunny\n*   **Temperature:** 35.1\u00b0C (95.2\u00b0F)\n*   **Feels like:** 43.7\u00b0C (110.6\u00b0F)\n*   **Wind:** 19.1 kph from the SSE\n*   **Precipitation:** 0.0 mm\n*   **Last updated:** 2026-07-20 16:45",
+    "trace": [
+      "[ROUTER] -> web (Current weather information for a specific city is external and not found in internal databases or documentation.)",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The content provides current weather information for Tokyo, including temperature, conditions, and humidity, directly answering the question.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 17.12,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The routing system correctly chose 'web' as the source, which matched the domain expert's 'gold' source."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All factual claims in the answer are directly supported by the first retrieved content snippet."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer provides a comprehensive and detailed breakdown of the current weather in Tokyo, fully addressing the user's question."
+      }
+    }
+  },
+  {
+    "case_id": "web-04",
+    "category": "web",
+    "difficulty": "medium",
+    "query": "Who is the current CEO of OpenAI?",
+    "gold_route": "web",
+    "actual_route": "web",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, Sam Altman is the CEO of OpenAI. He became the CEO in 2019.",
+    "trace": [
+      "[ROUTER] -> web (This question requires current external information not available in internal data sources like customer databases or product documentation.)",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The retrieved content directly states that Sam Altman is the current CEO of OpenAI and provides details about his role and the company.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 14.16,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'web' matches the gold route 'web' because the query asks for a factual, up-to-date piece of information that is best answered by a web search."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "Both claims in the answer, that Sam Altman is the CEO of OpenAI and that he became CEO in 2019, are directly supported by the provided text."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer correctly identifies the current CEO of OpenAI and provides the relevant start date of his tenure, fully addressing the user's question."
+      }
+    }
+  },
+  {
+    "case_id": "web-05",
+    "category": "web",
+    "difficulty": "medium",
+    "query": "What are recent competitor products to a smart widget device?",
+    "gold_route": "web",
+    "actual_route": "web",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, there is no information about recent competitor products to a \"smart widget device.\"\n\nThe provided text discusses \"Smart Comparison Widget\" software alternatives (like ActiveCampaign and Brevo Marketing Platform), a \"Smart Suggestions Widget\" for an app, and various \"smart home devices\" like the Google Nest Hub Max, Amazon Echo Studio, and Philips Hue lightbulbs. However, none of the content identifies or lists competitors for a product specifically called a \"smart widget device.\"",
+    "trace": [
+      "[ROUTER] -> web (This question requires current external information about competitor products which is not available in internal data sources.)",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The retrieved content directly addresses competitor products and alternatives for smart widgets and smart home devices.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 15.14,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The system correctly routed the query to 'web' as it requires searching for recent competitor products, which is a task well-suited for a web search engine."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer accurately states that the retrieved content does not contain information about competitors to a 'smart widget device', correctly summarizing the disparate topics covered in the provided texts."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer accurately states that the provided text does not contain the information requested by the user, thereby correctly addressing the user's question based on the given context."
+      }
+    }
+  },
+  {
+    "case_id": "web-06",
+    "category": "web",
+    "difficulty": "medium",
+    "query": "What's the latest version of Python?",
+    "gold_route": "web",
+    "actual_route": "web",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, the latest stable version of Python is 3.14. One document also mentions that Python 3.15 is in a pre-release state and the `main` branch is currently the future Python 3.16.",
+    "trace": [
+      "[ROUTER] -> web (The question asks for the latest version of Python, which is a general knowledge question requiring current external information not found in internal databases or documentation.)",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The content directly discusses the latest Python versions, their release dates, and status, explicitly stating Python 3.14 as the latest stable version and mentioning future releases like 3.15 and 3.16.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 12.59,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The system correctly routed the query to 'web', which matches the gold route."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All claims in the generated answer, including the latest stable version (3.14), the pre-release status of 3.15, and the main branch being the future 3.16, are directly supported by the retrieved content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer correctly identifies the latest stable version and provides additional, relevant context about upcoming pre-release and future versions."
+      }
+    }
+  },
+  {
+    "case_id": "web-07",
+    "category": "web",
+    "difficulty": "hard",
+    "query": "What were the major AI announcements this week?",
+    "gold_route": "web",
+    "actual_route": "web",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the content provided, here are some of the AI announcements from this week:\n\n*   **Government & Policy**: President Trump signed an executive order, \"Promoting Advanced Artificial Intelligence Innovation and Security,\" which asks AI companies to voluntarily provide their frontier models to the government for cybersecurity review before public release.\n*   **Industry & Technology**:\n    *   **Anthropic** launched an AI drug discovery program called Claude-Science.\n    *   **Microsoft** announced new AI education tools.\n    *   **HPE** expanded its \"AI factory\" in partnership with Nvidia to support agentic AI.\n    *   **Warner Bros. Discovery** is building an agentic AI-powered adtech stack on AWS.\n    *   **Labcorp** launched a new AI-powered mobile app, MyLabCorp, to help consumers understand lab results.\n    *   **Amazon** launched an AI shopping assistant platform for retailers.\n    *   **Google** introduced a new AI search bar.\n*   **Research & Development**:\n    *   An AI-designed universal vaccine passed its first human trial.\n    *   A new AI tool was developed to help police process ballistic evidence in minutes.\n    *   New AI cameras are providing researchers in the Bay Area with insights into gray whale behavior.\n\nThe content consists of a list of headlines and sources but does not specify which of these occurred \"this week,\" nor does it rank them by importance.",
+    "trace": [
+      "[ROUTER] -> web (This question requires current and external information about AI announcements, which would not be available in internal databases or documentation.)",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The retrieved content directly lists various AI announcements, news, and breakthroughs that have occurred recently, which directly answers the question about major AI announcements this week.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 16.94,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'web' matches the gold route 'web' because the query is a general informational question about recent events best answered by a web search."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "Every factual claim in the answer is directly supported by the headlines and linked sources provided in the retrieved content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer comprehensively lists the major AI announcements from the provided content, accurately categorizing them for clarity."
+      }
+    }
+  },
+  {
+    "case_id": "web-08",
+    "category": "web",
+    "difficulty": "hard",
+    "query": "What's the current exchange rate between USD and EUR?",
+    "gold_route": "web",
+    "actual_route": "web",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, the current exchange rate is:\n\n*   **1 US dollar = 0.874287 euro** (as of Jul 15, 2026, 5:24 AM CUT, according to OFX).\n*   Another source states the current USD/EUR exchange rate is **0.8742**.\n*   Wise provides an exchange rate of **0.8715** for a specific transfer.",
+    "trace": [
+      "[ROUTER] -> web (The question is asking about a current exchange rate, which is external information not found in internal databases or documentation.)",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The retrieved content directly provides the current exchange rate between USD and EUR from multiple sources.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 17.15,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The routing system correctly identified that a query about real-time financial data like exchange rates should be sent to the 'web' source."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All factual claims in the answer, including the different exchange rates and their sources, are directly supported by the provided text."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer provides multiple current exchange rates from different sources, which fully addresses the user's question."
+      }
+    }
+  },
+  {
+    "case_id": "amb-01",
+    "category": "docs",
+    "difficulty": "medium",
+    "query": "What products do we sell?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the content provided, the products sold are:\n\n*   Widget products\n*   Widget Max\n*   Widget Pro\n*   Digital accessories\n*   Custom-engraved units",
+    "trace": [
+      "[ROUTER] -> docs (This question is asking about our product catalog, which would be found in our internal documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content explicitly mentions and describes products like 'Widget products', 'Widget Max units', and 'Widget Pro', directly answering the question about what products are sold.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 20.23,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The routing system correctly chose the 'docs' source, which matches the expert-defined 'docs' source."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All five product types listed in the answer are explicitly mentioned in the retrieved content."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly lists the products sold based on the provided content, completely addressing the user's question."
+      }
+    }
+  },
+  {
+    "case_id": "amb-02",
+    "category": "multi",
+    "difficulty": "hard",
+    "query": "Tell me about Priya's most recent order and whether our warranty covers it.",
+    "gold_route": "sql",
+    "actual_route": "web",
+    "retries": 2,
+    "used_fallback": true,
+    "answer": "Based on the retrieved content, here is what can be determined:\n\n*   **Priya's Contact Information:** An email address, priyamobilepark3@gmail.com, is provided in the \"Return & Refund Policy\" for reporting issues with an order.\n*   **Warranty Information:** The content repeatedly disclaims warranties. One section states, \"There is no warranty on the results that may be gathered from our services' utilization,\" and another notes, \"Restaurant disclaims any warranty or representation of any kind.\"\n\nThe provided content is missing information about Priya's most recent order, including what was ordered and when. Therefore, it is not possible to determine if a specific order is covered by a warranty.",
+    "trace": [
+      "[ROUTER] -> sql (The first part of the question asks about a specific customer's order details, which is found in the SQL database. The second part about warranty should also be in the SQL database associated with the product.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=False (The retrieved content indicates that no rows were returned, meaning there is no information about Priya's most recent order or warranty coverage.)",
+      "[REWRITE] 'Tell me about Priya's most recent order and whether our warranty covers it.' -> 'Priya's last order details and warranty coverage'",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=False (The retrieved content states 'No rows returned,' which means there is no information about Priya's last order or warranty coverage.)",
+      "[REWRITE] 'Priya's last order details and warranty coverage' -> 'Priya customer ID last order details warranty coverage'",
+      "[FALLBACK] switching route to web after repeated grading failure",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The content contains terms and conditions regarding warranties and refunds, which are relevant to the question about warranty coverage and order details for a customer named Priya.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 20.47,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 0.0,
+        "reason": "The system incorrectly routed a query about a specific customer's order history and warranty status to a general web search instead of the internal SQL database."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All factual claims in the answer, including the contact email and the disclaimer of warranties, are directly supported by the provided text."
+      },
+      "completeness": {
+        "score": 0.5,
+        "reason": "The answer correctly identifies that the provided text does not contain information about Priya's order but does find and explain the relevant (and negative) warranty information."
+      }
+    }
+  },
+  {
+    "case_id": "amb-03",
+    "category": "multi",
+    "difficulty": "hard",
+    "query": "Is Widget Pro cheaper than similar products on the market?",
+    "gold_route": "web",
+    "actual_route": "web",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, there is not enough information to determine if Widget Pro is cheaper than similar products on the market in general.\n\nThe content states that \"Everything Widgets is a great option, it is cheaper than NewThings Widgets Pro,\" but it doesn't provide a broader comparison to other similar products.",
+    "trace": [
+      "[ROUTER] -> web (This question requires external information about competitor pricing which is not available in internal databases or documentation.)",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The retrieved content directly addresses the question of whether Widget Pro is cheaper than similar products by mentioning 'Everything Widgets is a great option, it is cheaper than NewThings Widgets Pro'.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 19.18,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'web' matches the gold route 'web' because the query requires a comparison of product prices across the market, which is best answered by a web search."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer accurately states that while the content compares Widget Pro's price to one other product (Everything Widgets), it lacks a broader market comparison, which is directly supported by the provided text."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer correctly states that there is not enough information in the provided content to make a general market comparison, accurately reflecting the limitations of the source."
+      }
+    }
+  },
+  {
+    "case_id": "amb-04",
+    "category": "multi",
+    "difficulty": "hard",
+    "query": "What's our return policy compared to industry standard?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 1,
+    "used_fallback": false,
+    "answer": "Based on the content provided, here is the return policy:\n\n*   Products can be returned within 30 days of delivery for a full refund if they are unused and in their original packaging.\n*   Widget Max units bought during a promotion have an extended 45-day return window.\n*   Digital accessories and custom-engraved units are final sale and cannot be returned.\n*   Refunds are processed in 5-7 business days after the item is received.\n\nThe provided content does not mention what the industry standard return policy is, so a comparison cannot be made.",
+    "trace": [
+      "[ROUTER] -> docs (The first part of the question 'What's our return policy' can be answered by the internal knowledge base. The second part of the question 'compared to industry standard' cannot be answered currently. I should focus on the part I can answer with the given sources.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=False (The content describes the return policy for Widget products but does not compare it to industry standards as requested by the question.)",
+      "[REWRITE] 'What's our return policy compared to industry standard?' -> '\"Our company\" return policy vs. \"our industry\" average'",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content explicitly details 'our company's' return policy, covering aspects like return window, refund processing, and non-returnable items, which is directly relevant to the first part of the question. However, it does not provide any information regarding 'our industry' average return policy.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 13.96,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'docs' correctly matched the gold route 'docs'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "Every factual claim in the answer is directly supported by sentences found in the retrieved content."
+      },
+      "completeness": {
+        "score": 0.5,
+        "reason": "The answer correctly details the company's return policy but explicitly states it cannot make the requested comparison to the industry standard due to missing information, thus only answering half of the user's question."
+      }
+    }
+  },
+  {
+    "case_id": "amb-05",
+    "category": "edge",
+    "difficulty": "easy",
+    "query": "hi",
+    "gold_route": "docs",
+    "actual_route": "web",
+    "retries": 2,
+    "used_fallback": true,
+    "answer": "Based on the retrieved content, \"hi\" is a greeting in the English language, similar to \"hello.\" It is described as a common, informal, and nearly all-purpose greeting, appropriate in all but the most formal circumstances.\n\nThe word \"hi\" can also refer to:\n*   The ISO 639-1 language code for Hindi.\n*   Songs by Ofra Haza, Xiu Xiu, Texas, and Madeon.\n*   Albums by Elizabeth Barraclough and Texas.\n*   A character in the comic strip *Hi and Lois*.\n*   Hi Records, a Memphis soul and rockabilly label.\n*   Hydrogen-1 (protium), an isotope of hydrogen.",
+    "trace": [
+      "[ROUTER] -> docs (The user is saying hi, which is a general greeting and does not contain enough information to route it to a specific data source. It is most likely a user trying to engage in a conversation or a question that needs to be clarified, so we will route it to the docs to provide a general greeting back to the user or to ask for clarification.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=False (The question is a greeting and does not ask for information, and the content provides information about account creation and shipping.)",
+      "[REWRITE] 'hi' -> 'hello'",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=False (The user said 'hello' which is a greeting and does not have any topical relevance to the provided content.)",
+      "[REWRITE] 'hello' -> 'hi'",
+      "[FALLBACK] switching route to web after repeated grading failure",
+      "[RETRIEVE:web] 4 chunks",
+      "[GRADE] relevant=True (The question is 'hi', which is a greeting, and the retrieved content provides definitions, origins, and cultural references to the word 'hi' as a greeting and as an abbreviation.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 16.67,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 0.0,
+        "reason": "The system routed to 'web' but the correct route was 'docs'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All claims in the generated answer are directly supported by the provided text from various sources like Vocabulary.com, Wikipedia, and Wiktionary."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer correctly interprets the user's simple greeting as a query about the word itself and provides a comprehensive, well-structured explanation of its various meanings and uses."
+      }
+    }
+  },
+  {
+    "case_id": "amb-06",
+    "category": "edge",
+    "difficulty": "hard",
+    "query": "asdkjaslkdj widget???",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "The provided content does not contain information about \"asdkjaslkdj widget.\" The content includes specifications for \"Widget Pro\" and \"Widget Max,\" as well as instructions for creating an account, pairing a device, and the return policy for Widget products.",
+    "trace": [
+      "[ROUTER] -> docs (This appears to be a question about a product or feature, which would be covered in internal documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content provides specifications for 'Widget Pro' and 'Widget Max', as well as instructions related to 'Widget' app and product returns, directly addressing the topic of a 'widget'.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 12.07,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The system correctly routed the query to the 'docs' source, which matched the expert's golden route."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer accurately states that the retrieved content does not mention 'asdkjaslkdj widget' and correctly summarizes the information that is present."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer correctly identifies that the nonsensical query 'asdkjaslkdj widget' is not present in the provided content and accurately summarizes the actual information available."
+      }
+    }
+  },
+  {
+    "case_id": "neg-01",
+    "category": "sql",
+    "difficulty": "medium",
+    "query": "What is customer 99's order history?",
+    "gold_route": "sql",
+    "actual_route": "sql",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the retrieved content, there is no order history information available for customer 99.",
+    "trace": [
+      "[ROUTER] -> sql (The question is asking about a specific customer's order history, which can be found in a relational database.)",
+      "[RETRIEVE:sql] 1 chunks",
+      "[GRADE] relevant=True (The content directly addresses the question about customer 99's order history by stating that no rows were returned, indicating a lack of order history for that customer.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 14.42,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The actual route 'sql' matches the gold route 'sql'."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "The answer accurately states that no order history is available, which is a correct inference from the retrieved content indicating 'No rows returned'."
+      },
+      "completeness": {
+        "score": 1.0,
+        "reason": "The answer directly addresses the question by stating that the requested information for customer 99's order history is not available in the provided data."
+      }
+    }
+  },
+  {
+    "case_id": "neg-02",
+    "category": "docs",
+    "difficulty": "medium",
+    "query": "What's the return policy for the Widget Nano?",
+    "gold_route": "docs",
+    "actual_route": "docs",
+    "retries": 0,
+    "used_fallback": false,
+    "answer": "Based on the content provided, Widget products can be returned within 30 days of delivery for a full refund if the item is unused and in its original packaging.\n\nThe content does not specify if this policy applies to the Widget Nano by name, only to \"Widget products\" in general. It also does not mention any exceptions for the Widget Nano.",
+    "trace": [
+      "[ROUTER] -> docs (The question asks about the return policy for a specific product, which is internal knowledge typically found in documentation.)",
+      "[RETRIEVE:docs] 4 chunks",
+      "[GRADE] relevant=True (The content explicitly states the return policy for \"Widget products\" within 30 days and provides an exception for \"Widget Max units,\" which directly addresses the question about the Widget Nano's return policy.)",
+      "[GENERATE] answer produced"
+    ],
+    "latency_sec": 22.73,
+    "keyword_pass": true,
+    "judges": {
+      "routing": {
+        "score": 1.0,
+        "reason": "The routing system correctly chose the 'docs' source, which matches the expert-verified 'docs' source."
+      },
+      "faithfulness": {
+        "score": 1.0,
+        "reason": "All claims in the answer are directly supported by the retrieved content, including the return policy for general Widget products and the lack of specific information about a 'Widget Nano'."
+      },
+      "completeness": {
+        "score": 0.8,
+        "reason": "The answer correctly infers the policy for the specific product from the general policy but acknowledges the lack of explicit confirmation, which is a minor omission."
+      }
+    }
+  }
+]

@@ -6,8 +6,13 @@ GRADE_PROMPT = """Question: {query}
 Retrieved content:
 {content}
 
-Is this content relevant and sufficient to answer the question? Respond ONLY with JSON:
+
+Judge ONLY whether this content is topically relevant to the question and directly
+addresses it. Do NOT judge whether the content's claims are plausible or consistent
+with what you expect to be true — retrieved content may describe events more recent
+than your own knowledge, and that is not a sign of an error. Respond ONLY with JSON:
 {{"relevant": true|false, "reason": "<one sentence>"}}"""
+
 
 REWRITE_PROMPT = """The following search query returned insufficient results:
 Original query: {query}

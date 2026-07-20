@@ -2,8 +2,18 @@ from agent.llm import call_llm_json
 from config import JUDGE_MODEL
 
 def _judge_call(prompt: str) -> dict:
-    result = call_llm_json(prompt, model=JUDGE_MODEL, max_tokens=250)
-    return result if result else {"score": 0.0, "reason": "judge output unparseable"}
+    result = call_llm_json(prompt, model=JUDGE_MODEL, max_tokens=600)
+    # normalize: guarantee "score" and "reason" always exist, regardless of
+    # what shape the model actually returned (missing keys, wrong key names, etc.)
+    score = result.get("score")
+    if score is None:
+        return {"score": 0.0, "reason": f"judge output missing 'score' key: {result}"}
+    try:
+        score = float(score)
+    except (TypeError, ValueError):
+        return {"score": 0.0, "reason": f"judge 'score' not numeric: {result}"}
+    reason = result.get("reason", "no reason provided")
+    return {"score": score, "reason": reason}
 
 ROUTING_JUDGE_PROMPT = """A routing system chose to send this query to source "{actual_route}".
 The correct source (per domain expert) is "{gold_route}".
