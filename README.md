@@ -120,4 +120,3 @@ Streamlit · Plotly
 
 ---
 
-## Project structure
